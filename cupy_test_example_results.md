@@ -1,5 +1,6 @@
 # Result of [CuPy's Original Test](https://github.com/fixstars/clpy/tree/clpy/tests) and [Examples](https://github.com/fixstars/clpy/tree/clpy/examples) on ClPy
 
+* src: [v2.1.0a0](https://github.com/fixstars/clpy/releases/tag/v2.1.0a0)
 * Primary machine
    * OS: Ubuntu 16.04.4 LTS
    * CPU: Core i7-4790

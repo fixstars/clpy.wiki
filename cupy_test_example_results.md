@@ -159,3 +159,12 @@
 |example_tests/test_gmm.py|-|-|2|-|
 |example_tests/test_kmeans.py|-|-|3|-|
 |install_tests/test_build.py|-|2|-|-|
+
+## Example
+
+|name|result|
+|:--------|----|
+|cg|no: `NotImplementedError: clpy does not supoort dgemm`|
+|gemm|no: `AttributeError: module 'cupy.random' has no attribute 'uniform'`|
+|gmm|no: `AttributeError: module 'cupy' has no attribute 'sqrt'`|
+|kmeans|no: `AttributeError: module 'cupy' has no attribute 'sqrt'`|

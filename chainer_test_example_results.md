@@ -1,5 +1,6 @@
 # Result of [Chainer's Test](https://github.com/chainer/chainer/tree/master/tests) and [Examples](https://github.com/chainer/chainer/tree/master/examples) on ClPy
 
+* src: [v2.1.0a0](https://github.com/fixstars/clpy/releases/tag/v2.1.0a0)
 * Primary machine
    * OS: Ubuntu 16.04.4 LTS
    * CPU: Core i7-4790

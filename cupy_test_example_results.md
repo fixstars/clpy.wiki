@@ -1,4 +1,4 @@
-# Result of CuPy's Original Test and Examples on ClPy
+# Result of [CuPy's Original Test](https://github.com/fixstars/clpy/tree/clpy/tests) and [Examples](https://github.com/fixstars/clpy/tree/clpy/examples) on ClPy
 
 * Primary machine
    * OS: Ubuntu 16.04.4 LTS

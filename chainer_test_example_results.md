@@ -493,3 +493,37 @@
 |`chainer_tests/utils_tests/test_type_check.py`|38|0|0|-| 
 |`chainer_tests/utils_tests/test_utils.py`|15|0|0|-| 
 |`chainer_tests/utils_tests/test_walker_alias.py`|2|1|0|-| 
+
+## Example
+
+### Primary machine (Radeon)
+
+|name|result|
+|:--------|----|
+|cifar|no: `AttributeError: module 'cupy' has no attribute 'tensordot'`|
+|dcgan|no: `AttributeError: module 'cupy.random' has no attribute 'randn'`|
+|imagenet|no: `AttributeError: module 'cupy' has no attribute 'tensordot'`|
+|mnist|ok|
+|modelzoo|????|
+|ptb|ok|
+|reinforcement_learning|????|
+|sentiment|no: `AttributeError: module 'cupy' has no attribute 'tanh'`|
+|seq2seq|no: `AttributeError: module 'cupy' has no attribute 'split'`|
+|vae|no: `AttributeError: module 'cupy' has no attribute 'tanh'`|
+|word2vec|ok|
+
+### Secondary machine (GeFroce)
+
+|name|result|
+|:--------|----|
+|cifar|no: `AttributeError: module 'cupy' has no attribute 'tensordot'`|
+|dcgan|no: `AttributeError: module 'cupy.random' has no attribute 'randn'`|
+|imagenet|no: `cupy.opencl.exceptions.OpenCLRuntimeError: UNKNOWN ERROR`|
+|mnist|ok|
+|modelzoo|????|
+|ptb|ok|
+|reinforcement_learning|????|
+|sentiment|no: `AttributeError: module 'cupy' has no attribute 'tanh'`|
+|seq2seq|no|
+|vae|no: `AttributeError: module 'cupy' has no attribute 'tanh'`|
+|word2vec|no: `cupy.opencl.exceptions.OpenCLRuntimeError: UNKNOWN ERROR`|

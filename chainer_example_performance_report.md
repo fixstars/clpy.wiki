@@ -79,10 +79,10 @@ index 1e462b7bb..6b5929710 100755
 ## Chainer's Example Execution time(sec)
 | machine      | gpu        | mnist    | ptb         | word2vec  |
 | ------------ | ---------- | -------- | ----------- | --------- |
-| primary      |       furyx|  205.135 | 1366.02[^1] | 539.807   |
-| new primary  |        vega|   87.642 |  648.35     | ERROR[^2] |
-| secondary    |gf1060(clpy)|  100.958 |  540.14[^1] | ERROR[^3] |
-| new secondary|titanv(clpy)|   66.049 |  453.46     | ERROR[^3] |
+| primary      |       furyx|  205.135 | 1366.02[^1] | 340.445   |
+| new primary  |        vega|   87.642 |  648.35     | 390.061   |
+| secondary    |gf1060(clpy)|  100.958 |  540.14[^1] | 131.609   |
+| new secondary|titanv(clpy)|   66.049 |  453.46     | 191.171   |
 | secondary    |gf1060(cupy)|   41.042 |             |  42.254   |
 | new secondary|titanv(cupy)|   39.323 |  153.91     |  26.971   |
 

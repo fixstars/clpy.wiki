@@ -89,7 +89,3 @@ index 1e462b7bb..6b5929710 100755
 [^0]: To avoid too long execution time, we use -e 1 option.
 
 [^1]: Exit execution after 1000 iteration, due to too long execution time.
-
-[^2]: `Memory access fault` If you want read more detail see issue #12
-
-[^3]: `clpy.backend.opencl.exceptions.OpenCLRuntimeError: UNKNOWN ERROR` If you want read more detail see #13

@@ -10,7 +10,7 @@
   * SDK: AMD APP SDK 3.0
 * New Primary machine (vega)
   * OS: Ubuntu 16.04.4 LTS
-  * CPU: Core i7-4790
+  * CPU: Core i7-7700
   * MEM: 8GB
   * GPU: AMD Radeon Vega Frontier Edition (Air Cooled)
   * SDK: amdgpu-pro-17.50-511655

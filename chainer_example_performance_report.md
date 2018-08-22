@@ -99,17 +99,13 @@ index e2babed..168c710 100755
      trainer.extend(extensions.ProgressBar(update_interval=10))
 ```
 
-
-
 ## Chainer's Example Execution time(sec)
+
 | machine       | gpu          | mnist    | ptb         | word2vec  | ImageNet   |
-| ------------  | ----------   | -------- | ----------- | --------- | ---------- |
-| Primary       | vega         | 109.745  | 1157.57     | 499.036   | 690.28     |
-| Old Primary   | furyx        | 128.843  | 896.225     | 609.921   | 581.927    |
-| Secondary     | titanv(clpy) | 79.8286  | 381.014     | 194.613   | 153.185    |
-| Secondary     | titanv(cupy) | 38.4101  | 165.07      | 28.212    | 118.442    |
-| Old Secondary | gf1060(clpy) | 97.0151  | 537.912     | 131.664   | 407.442    |
-| Old Secondary | gf1060(cupy) | 41.4302  | 200.497     | 42.4418   | 129.613    |
-
-
-
+| ------------  | ----------   | -------: | ----------: | --------: | ---------: |
+| Primary       | vega         | 109.745  | 1157.57     | 499.036   | 690.280    |
+| Secondary     | titanv(clpy) |  79.829  |  381.01     | 194.613   | 153.185    |
+| Old Primary   | furyx        | 128.843  |  896.23     | 609.921   | 581.927    |
+| Old Secondary | gf1060(clpy) |  97.015  |  537.91     | 131.664   | 407.442    |
+| Secondary     | titanv(cupy) |  38.410  |  165.07     |  28.212   | 118.442    |
+| Old Secondary | gf1060(cupy) |  41.430  |  200.50     |  42.442   | 129.613    |

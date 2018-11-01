@@ -35,5 +35,5 @@ If ultima will be applied, **these changes are not necessary**.
 
 ### Access by Index
 `arr[I]`  
--> `arr[get_CArrayIndexI_N(&arr_info, I)]`
+-> `arr[get_CArrayIndexI_N(&arr_info, I)/sizeof(<type of arr[0]>)]`
 

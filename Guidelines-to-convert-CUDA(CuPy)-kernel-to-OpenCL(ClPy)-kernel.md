@@ -24,7 +24,7 @@ To launch total 1024 threads grouped by 32 in 1D,
 -> `barrier(CLK_LOCAL_MEM_FENCE)`
 
 ## Stuffs Related to CArray
-If ultima will be applied, these changes are not necessary.
+If ultima will be applied, **these changes are not necessary**.
 ### Function Arguments
 `CArray<T, N> arr`  
 -> `__global T* arr, CArray_N arr_info`

@@ -1,4 +1,4 @@
-## Grid, Block -> Work Group, Work Item
+## Thread, Grid, Block -> Work Group, Work Item
 See https://www.sharcnet.ca/help/index.php/Porting_CUDA_to_OpenCL .
 
 `threadIdx.{x,y,z}` -> `get_local_id({0, 1, 2})`
@@ -23,7 +23,7 @@ To launch total 1024 threads grouped by 32 in 1D,
 `__syncthreads()`  
 -> `barrier(CLK_LOCAL_MEM_FENCE)`
 
-## Stuffs Related to CArray
+## Stuffs Related to `CArray`
 If ultima will be applied, **these changes are not necessary**.
 ### Function Arguments
 `CArray<T, N> arr`  

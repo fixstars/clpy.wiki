@@ -14,6 +14,7 @@ Each pass is shown below.
 - OpenCL:/usr/local/cuda/include/CL
 
 If you want use ClPy on non-CUDA environment (e.g. AMD GPUs), install the OpenCL SDK.
+Don't forget `apt install opencl-headers` for amdgpu-pro.
 
 ## 2. Install pyenv and pyenv-virtualenv
 
@@ -149,6 +150,14 @@ export CPLUS_INCLUDE_PATH=/usr/local/cuda/include:${CPLUS_INCLUDE_PATH}
 export LIBRARY_PATH=/usr/local/cuda/lib64:${LIBRARY_PATH}
 ```
 
+Followings are for amdgpu-pro:
+
+```
+# No need for include path if you install cl.h by "apt install opencl-headers"
+export LIBRARY_PATH=${LIBRARY_PATH}:/opt/amdgpu-pro/lib/x86_64-linux-gnu/
+```
+
+
 ### 2) LLVM/Clang
 
 If it is already installed in (like titanv), you only need to set following environment variables to bash_profile. If not, you can install from source yourself.
@@ -175,9 +184,11 @@ In order to be able to use CLBlast, do the following command.
 ```
 mkdir build
 cd build
-cmake ..
+cmake -DCMAKE_BUILD_TYPE=Release ..
 make
 ```
+
+You might need `-DOPENCL_LIBRARIES=/opt/amdgpu-pro/lib/x86_64-linux-gnu/libOpenCL.so` on cmake in amdgpu-pro environment.
 
 Then the program appears in the build directory.
 Set following environment variables to bash_profile so that CLBlast can be used with ClPy.

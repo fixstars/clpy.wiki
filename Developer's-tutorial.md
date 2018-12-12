@@ -2,6 +2,8 @@ This document is a tutorial for who is going to join ClPy development.
 
 ## 1. Setup CUDA and OpenCL ready environment
 
+For first developers, we recommend CUDA environment to develop.
+
 Download and install CUDA from this url ( https://developer.nvidia.com/cuda-downloads ).
 OpenCL is embedded in CUDA.
 Since the downloading / installing method is written in the link destination, omit it.
@@ -11,29 +13,32 @@ Each pass is shown below.
 - CUDA:/usr/local/cuda
 - OpenCL:/usr/local/cuda/include/CL
 
-## 2. Try Chainer MNIST example with CuPy
+If you want use ClPy on non-CUDA environment (e.g. AMD GPUs), install the OpenCL SDK.
 
-CuPy is a NumPy-compatible matrix library accelerated by CUDA.
-Therefore, Python is necessary to use CuPy.
+## 2. Install pyenv and pyenv-virtualenv
 
-It is convenient to be able to use any version of Python, because the version of Python recommended by your application may be different.
+Because you are recommended specific version of Python by ClPy and CuPy, it is convenient to be able to use any version of Python.
 To use any version of Python, introduce pyenv.
 
-There are two steps to introducing pyenv.
-The first step is to clone pyenv from github.
+And you should handle environments of CuPy and ClPy in the same machine.
+You can use pyenv-virtualenv plugins for such purpose.
 
+There are two steps to introducing pyenv and pyenv-virtualenv.
+
+The first step is to clone pyenv and pyenv-virtualenv from github.
+
+```console
+$ git clone git://github.com/pyenv/pyenv.git ~/.pyenv
+$ git clone https://github.com/pyenv/pyenv-virtualenv.git ~/.pyenv/plugins/pyenv-virtualenv
 ```
-git clone git://github.com/pyenv/pyenv.git ~/.pyenv 
-```
 
-The second step is to edit bash_profile to pass the pyenv path.
+The second step is to edit bash_profile to pass the pyenv and pyenv-virtualenv path.You should set following environment variables.
 
-You should set following environment variables.
-
-```
+```bash
 export PYENV_ROOT="$HOME/.pyenv"
 export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init -)"
+eval "$(pyenv virtualenv-init -)"
 ```
 
 You should execute the following command to apply the change of bash_profile.
@@ -47,61 +52,37 @@ Then the pyenv command is available.
 Since Python version recommended for ClPy is 3.6.5, use Python 3.6.5.
 You can use Python 3.6.5 by executing the following commands.
 
-```
-pyenv install 3.6.5
-pyenv global 3.6.5
-```
-
-You can now use Python 3.6.5.
-However, there is only one environment of Python 3.6.5, and the environments of CuPy and ClPy has to be handled in the same environment.
-However, these environments should be built separately.
-
-Therefore, you use pyenv's plugin, pyenv-virtualenv, to build a virtual environment.
-
-Enable to use pyenv-virtualenv.
-
-Clone pyenv-virtualenv by executing the following command.
-
-
-```
-git clone https://github.com/pyenv/pyenv-virtualenv.git $(pyenv root)/plugins/pyenv-virtualenv
+```console
+$ pyenv install 3.6.5
 ```
 
-You should set following environment variables to bash_profile.
+Now, you can create virtual environment by following command
 
-```
-eval "$(pyenv virtualenv-init -)"
-```
-
-You should execute the following command to apply the change of bash_profile.
-
-```
-source ~/.bash_profile
+```console
+$ pyenv virtualenv 3.6.5 Name
 ```
 
-With this, you can use pyenv-virtualenv.
+'Name' is an appropriate name indicating usage.
 
-### Example) Creation of virtual environment 'Name' (Name is an appropriate name indicating usage)
-
-```
-pyenv virtualenv 3.6.5 Name
-```
-
-The environment Name is created with the above.
-
-To confirm that it was created, execute the following command.
-
-```
-pyenv versions
+```console
+$ pyenv versions
 ```
 
 To work in the created virtual environment Name, execute the following command.
 
-```
-pyenv shell Name
+```console
+$ pyenv shell Name
 ```
 
 With the above operation, it is now possible to create multiple environments with any version of Python.
+
+## 3. Try Chainer MNIST example with CuPy
+(Skip this section if you use non-CUDA environment)
+
+Before try ClPy, we recommend to learn how to use with CuPy.
+
+CuPy is a NumPy-compatible matrix library accelerated by CUDA.
+Therefore, Python is necessary to use CuPy.
 
 Introducing CuPy and Chainer in virtual environment.
 Both CuPy and Chainer can install from pip.
@@ -111,10 +92,12 @@ Install with the following commands.
 - CuPy is suited to the version of CUDA used on the machine, since CUDA 9.2 is used in titanv (the machine used to write this guide), install cupy-cuda92.
 - As it is recommended to use 3.3.0 for Chainer version in ClPy, make sure to install 3.3.0 instead of the latest version of Chainer.
 
-```
-pip install numpy
-pip install cupy-cuda92
-pip install chainer==3.3.0
+```console
+$ pyenv virtualenv cupy
+$ pyenv local cupy
+$ pip install numpy
+$ pip install cupy
+$ pip install chainer==3.3.0
 ```
 
 To run Chainer's MNIST example, get the MNIST program.
@@ -123,8 +106,10 @@ Clone with the following command.
 
 - As it is recommended to use 3.3.0 for Chainer version in ClPy, clone 3.3.0 instead of the latest version of Chainer.
 
-```
-git clone -b v3.3.0 https://github.com/chainer/chainer.git
+```console
+$ git clone -b v3.3.0 https://github.com/chainer/chainer.git
+$ cd chainer
+$ pyenv local cupy
 ```
 
 Next, enter the Chainer repository and run MNIST example.
@@ -149,7 +134,7 @@ With the --noplot option
 python train_mnist.py -g 0 --noplot
 ```
 
-## 3. Install ClPy and run simple test
+## 4. Install ClPy and run simple test
 
 ClPy requires OpenCL, LLVM/Clang and CLBlast.
 Therefore, install these three at the beginning.
@@ -248,7 +233,7 @@ python -m pytest test_you_want.py
 
 The execution result of each test is displayed in https://github.com/fixstars/clpy/wiki/cupy_test_example_results.
 
-## 4. Try Chainer example with ClPy
+## 5. Try Chainer example with ClPy
 
 Chainer can install from pip.
 Install with the following command.

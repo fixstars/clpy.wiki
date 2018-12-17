@@ -18,6 +18,8 @@ Only fail/error tests are shown below.
 
 ### Primary machine (Radeon)
 
+4371 tests are failed or skipped or error.
+
 |name|passed|failed|skipped|error|
 |:-------------|-----:|-----:|------:|----:|
 |clpy_tests/core_tests/test_carray.py|-|5|-|-|
@@ -89,6 +91,7 @@ Only fail/error tests are shown below.
 |example_tests/test_gmm.py|-|-|2|-|
 |example_tests/test_kmeans.py|-|-|3|-|
 |install_tests/test_build.py|-|2|-|-|
+|(total)|-|2944|1421|6|
 
 ### Secondary machine (GeForce)
 
@@ -162,6 +165,7 @@ Only fail/error tests are shown below.
 |example_tests/test_gmm.py|-|-|2|-|
 |example_tests/test_kmeans.py|-|-|3|-|
 |install_tests/test_build.py|-|2|-|-|
+|(total)|-|3046|1424|6|
 
 ## Example
 

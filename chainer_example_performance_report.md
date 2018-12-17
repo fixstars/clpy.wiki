@@ -1,7 +1,7 @@
 # Chainer's Examples Execution Time on ClPy and CuPy
 
 ## Execution Environments
-* src: v2.1.0b0
+* src: v2.1.0b1
 * Primary machine (vega)
   * OS: Ubuntu 16.04.4 LTS
   * CPU: Core i7-7700
@@ -81,7 +81,10 @@ index 1e462b7bb..6b5929710 100755
 ### ImageNet
 * src: chainer/examples/imagenet/train_imagenet.py
 * change: Change train_imagenet.py as below to get elapsed_time.
-* cmd: `python train_imagenet.py -B10 -E1 -g0`
+* cmd:
+    * nin `python train_imagenet.py -B10 -E1 -g0 -a nin`
+    * googlenetbn `python train_imagenet.py -B10 -E1 -g0 -a googlenetbn`
+    * resnet50 `python train_imagenet.py -B10 -E1 -g0 -a resnet50`
 * execution time: See elapsed_time at iteration 2000.
 
 ```diff
@@ -101,11 +104,13 @@ index e2babed..168c710 100755
 
 ## Chainer's Example Execution time(sec)
 
-| machine       | gpu          | mnist    | ptb         | word2vec  | ImageNet   |
-| ------------  | ----------   | -------: | ----------: | --------: | ---------: |
-| Primary       | vega         | 109.745  | 1157.57     | 499.036   | 690.280    |
-| Secondary     | titanv(clpy) |  79.829  |  381.01     | 194.613   | 153.185    |
-| Old Primary   | furyx        | 128.843  |  896.23     | 609.921   | 581.927    |
-| Old Secondary | gf1060(clpy) |  97.015  |  537.91     | 131.664   | 407.442    |
-| Secondary     | titanv(cupy) |  38.410  |  165.07     |  28.212   | 118.442    |
-| Old Secondary | gf1060(cupy) |  41.430  |  200.50     |  42.442   | 129.613    |
+| machine       | gpu                         | mnist  | ptb    | word2vec | ImageNet(googlenetbn) | ImageNet(nin) | ImageNet(resnet50) |
+| ------------  | --------------------------- | -----: | -----: | -------: | --------------------: |-------------: |------------------: |
+| Primary       | vega                        | 104.73 | 945.09 |   467.33 |               3914.32 |        586.25 |            4197.82 |
+| Secondary     | titanv(ClPy)                |  61.13 | 328.05 |   192.12 |                708.35 |        141.10 |             678.31 |
+| Secondary     | titanv(CuPy)                |  39.06 | 157.97 |    27.84 |                375.46 |        115.56 |             278.37 |
+| Secondary     | titanv(CuPy, cuDNN enabled) |  39.21 | 156.49 |    28.31 |                225.45 |        103.45 |             167.53 |
+| Old Primary   | furyx                       | 128.24 | 961.88 |   603.98 |               2595.17 |        479.68 |            3106.52 |
+| Old Secondary | gf1060(ClPy)                |  78.98 | 446.99 |   129.84 |               1250.42 |        273.04 |            1542.72 |
+| Old Secondary | gf1060(CuPy)                |  42.37 | 205.61 |    43.16 |                544.78 |        132.99 |             804.80 |
+| Old Secondary | gf1060(CuPy, cuDNN enabled) |  41.27 | 205.41 |    43.64 |                251.64 |        106.42 |             284.73 |

@@ -1,16 +1,19 @@
 # Result of [CuPy's Original Test](https://github.com/fixstars/clpy/tree/clpy/tests) and [Examples](https://github.com/fixstars/clpy/tree/clpy/examples) on ClPy
 
-* src: [v2.1.0a0](https://github.com/fixstars/clpy/releases/tag/v2.1.0a0)
+* src: [v2.1.0b0](https://github.com/fixstars/clpy/releases/tag/v2.1.0b0)
 * Primary machine
-   * OS: Ubuntu 16.04.4 LTS
-   * CPU: Core i7-4790
-   * GPU: AMD Radeon R9 Fury X
-   * SDK: AMD APP SDK 3.0
+  * OS: Ubuntu 16.04.4 LTS
+  * CPU: Core i7-7700
+  * MEM: 8GB
+  * GPU: AMD Radeon Vega Frontier Edition (Air Cooled)
+  * SDK: amdgpu-pro-18.20-621984
 * Secondary machine
-   * OS: CentOS 7.2.1511
-   * CPU: Core i7-4790
-   * GPU: NVIDIA GeForce GTX 1060
-   * SDK: CUDA 9.2
+  * OS: Ubuntu 16.04.5 LTS
+  * CPU: Core i9-7900X
+  * MEM: 64GB
+  * GPU: NVIDIA TITAN V
+  * SDK: CUDA 9.2
+  * cuDNN 7.1
 
 ## Test result
 
@@ -20,10 +23,9 @@ Only fail/error tests are shown below.
 
 |name|passed|failed|skipped|error|
 |:-------------|-----:|-----:|------:|----:|
-|clpy_tests/core_tests/test_carray.py|-|5|-|-|
 |clpy_tests/core_tests/test_function.py|-|2|-|-|
 |clpy_tests/core_tests/test_fusion.py|29|97|1|-|
-|clpy_tests/core_tests/test_ndarray_adv_indexing.py|120|105|-|-|
+|clpy_tests/core_tests/test_ndarray_adv_indexing.py|141|84|-|-|
 |clpy_tests/core_tests/test_ndarray_complex_ops.py|6|2|-|-|
 |clpy_tests/core_tests/test_ndarray_scatter.py|3|50|-|-|
 |clpy_tests/core_tests/test_scan.py|1|3|-|-|
@@ -31,7 +33,7 @@ Only fail/error tests are shown below.
 |clpy_tests/creation_tests/test_from_data.py|50|2|-|-|
 |clpy_tests/ext_tests/test_scatter.py|-|1|-|-|
 |clpy_tests/indexing_tests/test_generate.py|16|6|-|-|
-|clpy_tests/indexing_tests/test_indexing.py|10|9|-|-|
+|clpy_tests/indexing_tests/test_indexing.py|9|10|-|-|
 |clpy_tests/indexing_tests/test_insert.py|16|16|-|-|
 |clpy_tests/io_tests/test_formatting.py|-|2|-|-|
 |clpy_tests/io_tests/test_npz.py|1|4|-|-|
@@ -39,7 +41,7 @@ Only fail/error tests are shown below.
 |clpy_tests/linalg_tests/test_eigenvalue.py|-|-|-|1|
 |clpy_tests/linalg_tests/test_einsum.py|-|49|-|-|
 |clpy_tests/linalg_tests/test_norms.py|-|-|-|1|
-|clpy_tests/linalg_tests/test_product.py|96|90|-|-|
+|clpy_tests/linalg_tests/test_product.py|97|89|-|-|
 |clpy_tests/linalg_tests/test_solve.py|-|-|-|1|
 |clpy_tests/logic_tests/test_comparison.py|-|6|-|-|
 |clpy_tests/logic_tests/test_content.py|-|3|-|-|
@@ -84,21 +86,19 @@ Only fail/error tests are shown below.
 |clpy_tests/statics_tests/test_order.py|-|14|-|-|
 |clpy_tests/test_init.py|1|3|-|-|
 |clpy_tests/test_numpy_interop.py|-|1|-|-|
-|clpy_tests/testing_tests/test_helper.py|48|1|-|-|
 |example_tests/test_gemm.py|-|1|-|-|
 |example_tests/test_gmm.py|-|-|2|-|
 |example_tests/test_kmeans.py|-|-|3|-|
 |install_tests/test_build.py|-|2|-|-|
-|(total)|-|1513|1409|6|
+|(total)|-|1486|1409|6|
 
 ### Secondary machine (GeForce)
 
 |name|passed|failed|skipped|error|
 |:-------------|-----:|-----:|------:|----:|
-|clpy_tests/core_tests/test_carray.py|-|5|-|-|
 |clpy_tests/core_tests/test_function.py|-|2|-|-|
 |clpy_tests/core_tests/test_fusion.py|29|97|1|-|
-|clpy_tests/core_tests/test_ndarray_adv_indexing.py|19|206|-|-|
+|clpy_tests/core_tests/test_ndarray_adv_indexing.py|141|84|-|-|
 |clpy_tests/core_tests/test_ndarray_complex_ops.py|6|2|-|-|
 |clpy_tests/core_tests/test_ndarray_scatter.py|3|50|-|-|
 |clpy_tests/core_tests/test_scan.py|1|3|-|-|
@@ -106,7 +106,7 @@ Only fail/error tests are shown below.
 |clpy_tests/creation_tests/test_from_data.py|50|2|-|-|
 |clpy_tests/ext_tests/test_scatter.py|-|1|-|-|
 |clpy_tests/indexing_tests/test_generate.py|16|6|-|-|
-|clpy_tests/indexing_tests/test_indexing.py|11|8|-|-|
+|clpy_tests/indexing_tests/test_indexing.py|8|11|-|-|
 |clpy_tests/indexing_tests/test_insert.py|16|16|-|-|
 |clpy_tests/io_tests/test_formatting.py|-|2|-|-|
 |clpy_tests/io_tests/test_npz.py|1|4|-|-|
@@ -114,7 +114,7 @@ Only fail/error tests are shown below.
 |clpy_tests/linalg_tests/test_eigenvalue.py|-|-|-|1|
 |clpy_tests/linalg_tests/test_einsum.py|-|49|-|-|
 |clpy_tests/linalg_tests/test_norms.py|-|-|-|1|
-|clpy_tests/linalg_tests/test_product.py|96|90|-|-|
+|clpy_tests/linalg_tests/test_product.py|97|89|-|-|
 |clpy_tests/linalg_tests/test_solve.py|-|-|-|1|
 |clpy_tests/logic_tests/test_comparison.py|-|6|-|-|
 |clpy_tests/logic_tests/test_content.py|-|3|-|-|
@@ -160,10 +160,10 @@ Only fail/error tests are shown below.
 |clpy_tests/test_init.py|1|3|-|-|
 |clpy_tests/test_numpy_interop.py|-|1|-|-|
 |example_tests/test_gemm.py|-|1|-|-|
-|example_tests/test_gmm.py|-|-|2|-|
-|example_tests/test_kmeans.py|-|-|3|-|
+|example_tests/test_gmm.py|-|2|-|-|
+|example_tests/test_kmeans.py|-|3|-|-|
 |install_tests/test_build.py|-|2|-|-|
-|(total)|-|1612|1409|6|
+|(total)|-|1492|1404|6|
 
 ## Example
 

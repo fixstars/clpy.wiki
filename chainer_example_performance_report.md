@@ -1,7 +1,7 @@
 # Chainer's Examples Execution Time on ClPy and CuPy
 
 ## Execution Environments
-* src: v2.1.0b1
+* src: [v2.1.0b1](https://github.com/fixstars/clpy/releases/tag/v2.1.0b1)
 * Primary machine (vega)
   * OS: Ubuntu 16.04.4 LTS
   * CPU: Core i7-7700

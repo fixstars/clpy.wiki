@@ -12,7 +12,10 @@
    * GPU: NVIDIA GeForce GTX 1060
    * SDK: CUDA 9.2
 
-## Test
+## Test result
+
+Only fail/error tests are shown below.
+
 ### Primary machine (Radeon)
 
 |name|passed|failed|skipped|error|

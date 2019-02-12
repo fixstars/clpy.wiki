@@ -194,10 +194,11 @@ Then the program appears in the build directory.
 Set following environment variables to bash_profile so that CLBlast can be used with ClPy.
 
 ```
-export C_INCLUDE_PATH=/path/to/CLBlast-1.4.1/include:${C_INCLUDE_PATH}
-export CPLUS_INCLUDE_PATH=/path/to/CLBlast-1.4.1/include:${CPLUS_INCLUDE_PATH}
-export LIBRARY_PATH=/path/to/CLBlast-1.4.1/build:${LIBRARY_PATH}
-export LD_LIBRARY_PATH=/path/to/CLBlast-1.4.1/build:${LD_LIBRARY_PATH}
+export CLBLAST=/path/to/CLBlast-1.4.1
+export C_INCLUDE_PATH=${CLBLAST}/include:${C_INCLUDE_PATH}
+export CPLUS_INCLUDE_PATH=${CLBLAST}/include:${CPLUS_INCLUDE_PATH}
+export LIBRARY_PATH=${CLBLAST}/build:${LIBRARY_PATH}
+export LD_LIBRARY_PATH=${CLBLAST}/build:${LD_LIBRARY_PATH}
 ```
 
 Execute the following command to apply the above bash_profile changes.

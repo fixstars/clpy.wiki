@@ -51,7 +51,7 @@ source ~/.bash_profile
 Then the pyenv command is available.
 
 Since Python version recommended for ClPy is 3.6.5, use Python 3.6.5.
-You can use Python 3.6.5 by executing the following commands.
+You can use Python 3.6.5 by executing the following commands. (Note: Check and install [Python dependencies](https://github.com/pyenv/pyenv/wiki#suggested-build-environment) if it's the first time on your machine)
 
 ```console
 $ pyenv install 3.6.5

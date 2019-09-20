@@ -163,7 +163,7 @@ export LIBRARY_PATH=${LIBRARY_PATH}:/opt/amdgpu-pro/lib/x86_64-linux-gnu/
 You can install one from source, or if you are a user of titanv server,
 use the already built binaries.
 
-Either way, please set the envs in ```~/.bash_profile``` referencing [README](https://github.com/fixstars/clpy/pull/248)'s instrucion and following your install path.
+Either way, please set the envs in ```~/.bash_profile``` referencing [README's instrucion](https://github.com/fixstars/clpy#install-llvmclang) and following your install path.
 
 As of 20 Sep 2019, titanv has a v7.1.0 build in ```/opt/clpy/llvm-7.1.0/```.
 

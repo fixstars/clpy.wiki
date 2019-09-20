@@ -160,13 +160,12 @@ export LIBRARY_PATH=${LIBRARY_PATH}:/opt/amdgpu-pro/lib/x86_64-linux-gnu/
 
 ### 2) LLVM/Clang
 
-If it is already installed in (like titanv), you only need to set following environment variables to bash_profile. If not, you can install from source yourself.
+You can install one from source, or if you are a user of titanv server,
+use the already built binaries.
 
-```
-export PATH=/usr/lib/llvm-5.0/include:/usr/local/include:${PATH}
-export LIBRARY_PATH=/usr/lib/llvm-5.0/lib:/usr/local/lib:${LIBRARY_PATH}
-export LD_LIBRARY_PATH=/usr/lib/llvm-5.0/lib:/usr/local/lib:${LD_LIBRARY_PATH}
-```
+Either way, please set the envs in ```~/.bash_profile``` referencing [README](https://github.com/fixstars/clpy/pull/248)'s instrucion and following your install path.
+
+As of 20 Sep 2019, titanv has a v7.1.0 build in ```/opt/clpy/llvm-7.1.0/```.
 
 ### 3) CLBlast
 

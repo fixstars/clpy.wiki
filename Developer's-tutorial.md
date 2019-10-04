@@ -123,6 +123,8 @@ MNIST can be executed by moving to the above directory and then inputting the fo
 python train_mnist.py -g 0
 ```
 
+*Note*: Without the option ```-g 0```, the kernels will run on CPUs. You might want to double check this option when you get an execution time different from usual.
+
 Here's a warning from the program that " matplotlib is not installed on your environment, so nothing will be plotted at this time. Please install matplotlib to plot figures.", so installing matplotlib (done with the following command) and running the program again may cause another error.
 In that case, you can attach the --noplot option.
 
